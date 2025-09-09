@@ -64,6 +64,14 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(at 27% 37%, hsl(var(--primary) / 0.1), transparent 0), radial-gradient(at 97% 21%, hsl(var(--accent) / 0.1), transparent 50%), radial-gradient(at 75% 88%, hsl(var(--background) / 0.1), transparent 50%);
+    background-image: radial-gradient(at 27% 37%, hsl(var(--primary) / 0.1), transparent 50%), radial-gradient(at 97% 21%, hsl(var(--accent) / 0.1), transparent 50%), radial-gradient(at 75% 88%, hsl(var(--background) / 0.1), transparent 50%);
+    animation: gradient-animation 15s ease infinite;
+    background-size: 200% 200%;
+  }
+
+  @keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 }
