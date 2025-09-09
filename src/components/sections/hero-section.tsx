@@ -8,14 +8,11 @@ export function HeroSection() {
     <section className="py-20 sm:py-32 md:py-40">
       <div className="container grid lg:grid-cols-2 gap-12 items-center">
         <div className="text-center lg:text-left">
-          <p className="font-semibold text-primary tracking-wider mb-2">
-            Turning ambitious ideas into reality, because AI equity belongs to the community, not just corporations.
-          </p>
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-primary">
             Building the Future, Together.
           </h1>
           <p className="mt-6 max-w-2xl mx-auto lg:mx-0 text-lg text-muted-foreground">
-            AI CoFoundry is your strategic partner in navigating the complexities of AI integration and venture creation. We turn ambitious ideas into market-leading realities.
+            Turning ambitious ideas into reality, because AI equity belongs to the community, not just corporations. AI CoFoundry is your strategic partner in navigating the complexities of AI integration and venture creation. We turn ambitious ideas into market-leading realities.
           </p>
           <div className="mt-8 flex justify-center lg:justify-start gap-4">
             <Link href="#contact" passHref>

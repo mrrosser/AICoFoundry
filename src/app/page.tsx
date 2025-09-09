@@ -7,6 +7,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { AskGeminiSection } from "@/components/sections/ask-gemini-section";
 import { Footer } from "@/components/footer";
 import { TractionToolSection } from "@/components/sections/traction-tool-section";
+import { HackathonSection } from "@/components/sections/hackathon-section";
 
 export default function Home() {
   return (
@@ -17,6 +18,7 @@ export default function Home() {
         <WhatWeDoSection />
         <TractionToolSection />
         <KeyProjectsSection />
+        <HackathonSection />
         <FoundersSection />
         <ContactSection />
         <AskGeminiSection />

@@ -43,6 +43,42 @@ export async function submitContactForm(values: z.infer<typeof contactFormSchema
   }
 }
 
+// Hackathon Signup Action
+const hackathonSignupSchema = z.object({
+  email: z.string().email(),
+});
+
+export async function submitHackathonSignup(values: z.infer<typeof hackathonSignupSchema>) {
+  try {
+    const validatedData = hackathonSignupSchema.parse(values);
+    const submission = {
+      ...validatedData,
+      submittedAt: new Date().toISOString(),
+    };
+
+    const filePath = path.join(process.cwd(), 'hackathon_signups.json');
+    let submissions = [];
+
+    try {
+      const fileContent = await fs.readFile(filePath, 'utf-8');
+      submissions = JSON.parse(fileContent);
+    } catch (error: any) {
+      if (error.code !== 'ENOENT') {
+        throw error;
+      }
+    }
+
+    submissions.push(submission);
+    await fs.writeFile(filePath, JSON.stringify(submissions, null, 2));
+
+    return { success: true };
+  } catch (error) {
+    console.error("Error submitting hackathon signup:", error);
+    return { success: false, error: "An error occurred while signing up." };
+  }
+}
+
+
 // Ask Gemini Action
 export async function askQuestionAboutAICF(question: string) {
   try {
