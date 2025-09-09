@@ -1,0 +1,67 @@
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+
+const projects = [
+  {
+    logoUrl: "https://picsum.photos/seed/cobalt/200",
+    name: "Cobalt Creed",
+    description: "An AI-driven platform for optimizing supply chain logistics, reducing costs and environmental impact for global enterprises.",
+    cta: null,
+    dataAiHint: "technology logo",
+  },
+  {
+    logoUrl: "https://picsum.photos/seed/takeoff/200",
+    name: "TakeOff AI",
+    description: "A generative AI suite for creative professionals, empowering artists and designers with powerful tools for asset creation and ideation.",
+    cta: null,
+    dataAiHint: "AI logo",
+  },
+  {
+    logoUrl: "https://picsum.photos/seed/nola/200",
+    name: "Neural NOLA",
+    description: "A community-driven initiative and hackathon series aimed at fostering AI talent and innovation in the New Orleans tech ecosystem.",
+    cta: "Sponsor the Hackathon",
+    dataAiHint: "community logo",
+  },
+];
+
+export function KeyProjectsSection() {
+  return (
+    <section className="py-20 sm:py-28">
+      <div className="container">
+        <div className="text-center mb-12">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Key Projects Showcase</h2>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+            Building the next generation of AI-powered ventures.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {projects.map((project) => (
+            <Card key={project.name} className="flex flex-col bg-card/80">
+              <CardHeader className="items-center">
+                <Image
+                  src={project.logoUrl}
+                  alt={`${project.name} logo`}
+                  width={100}
+                  height={100}
+                  className="rounded-lg mb-4"
+                  data-ai-hint={project.dataAiHint}
+                />
+                <CardTitle className="font-headline text-center">{project.name}</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-grow">
+                <p className="text-muted-foreground text-center">{project.description}</p>
+              </CardContent>
+              {project.cta && (
+                <CardFooter className="justify-center">
+                  <Button variant="secondary">{project.cta}</Button>
+                </CardFooter>
+              )}
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
