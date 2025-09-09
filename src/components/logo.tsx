@@ -25,17 +25,16 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
             in2="warp"
           />
         </filter>
-        <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D4AF37" />
-          <stop offset="50%" stopColor="#F0E68C" />
-          <stop offset="100%" stopColor="#D4AF37" />
+        <linearGradient id="primary-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="hsl(var(--primary))" />
+          <stop offset="100%" stopColor="hsl(var(--primary))" />
         </linearGradient>
       </defs>
       <circle
         cx="50"
         cy="50"
         r="45"
-        stroke="url(#gold-gradient)"
+        stroke="url(#primary-gradient)"
         strokeWidth="6"
         fill="none"
         filter="url(#brush-stroke)"
@@ -45,7 +44,7 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
         y="40"
         fontFamily="serif"
         fontSize="20"
-        fill="#D4AF37"
+        fill="hsl(var(--primary))"
         textAnchor="middle"
       >
         A
@@ -55,7 +54,7 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
         y="40"
         fontFamily="serif"
         fontSize="20"
-        fill="#D4AF37"
+        fill="hsl(var(--primary))"
         textAnchor="middle"
       >
         I
@@ -65,7 +64,7 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
         y="75"
         fontFamily="serif"
         fontSize="20"
-        fill="#D4AF37"
+        fill="hsl(var(--primary))"
         textAnchor="middle"
       >
         C
@@ -75,7 +74,7 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
         y="75"
         fontFamily="serif"
         fontSize="20"
-        fill="#D4AF37"
+        fill="hsl(var(--primary))"
         textAnchor="middle"
       >
         F

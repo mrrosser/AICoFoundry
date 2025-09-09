@@ -62,7 +62,7 @@ export function ContactSection() {
   }
 
   return (
-    <section className="py-20 sm:py-28">
+    <section id="contact" className="py-20 sm:py-28">
       <div className="container max-w-2xl">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Get In Touch</h2>

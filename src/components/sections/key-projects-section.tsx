@@ -1,6 +1,7 @@
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
+import { Badge } from "../ui/badge";
 
 const projects = [
   {
@@ -20,9 +21,10 @@ const projects = [
   {
     logoUrl: "https://picsum.photos/seed/nola/200",
     name: "Neural NOLA",
-    description: "A community-driven initiative and hackathon series aimed at fostering AI talent and innovation in the New Orleans tech ecosystem.",
-    cta: "Sponsor the Hackathon",
+    description: "A community-driven initiative aimed at fostering AI talent and innovation in the New Orleans tech ecosystem.",
+    cta: "Learn More",
     dataAiHint: "community logo",
+    isHackathon: true,
   },
 ];
 
@@ -50,8 +52,13 @@ export function KeyProjectsSection() {
                 />
                 <CardTitle className="font-headline text-center">{project.name}</CardTitle>
               </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-muted-foreground text-center">{project.description}</p>
+              <CardContent className="flex-grow text-center">
+                <p className="text-muted-foreground">{project.description}</p>
+                {project.isHackathon && (
+                  <div className="mt-4">
+                    <Badge variant="secondary">Hackathon Event: Coming Soon!</Badge>
+                  </div>
+                )}
               </CardContent>
               {project.cta && (
                 <CardFooter className="justify-center">

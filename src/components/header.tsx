@@ -8,11 +8,13 @@ export function Header() {
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
           <Logo />
-          <span className="font-bold font-headline text-lg tracking-wider bg-gradient-to-r from-primary via-yellow-200 to-primary text-transparent bg-clip-text">
+          <span className="font-bold font-headline text-lg tracking-wider text-primary">
             AI COFOUNDRY
           </span>
         </Link>
-        <Button>Get Started</Button>
+        <Link href="#contact" passHref>
+          <Button>Contact Us</Button>
+        </Link>
       </div>
     </header>
   );
