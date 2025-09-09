@@ -7,19 +7,19 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { AskGeminiSection } from "@/components/sections/ask-gemini-section";
 import { Footer } from "@/components/footer";
 import { TractionToolSection } from "@/components/sections/traction-tool-section";
-import { HackathonSection } from "@/components/sections/hackathon-section";
+import { HackathonBanner } from "@/components/hackathon-banner";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
+      <HackathonBanner />
       <main className="flex-grow">
         <HeroSection />
         <WhatWeDoSection />
-        <TractionToolSection />
-        <KeyProjectsSection />
-        <HackathonSection />
         <FoundersSection />
+        <KeyProjectsSection />
+        <TractionToolSection />
         <ContactSection />
         <AskGeminiSection />
       </main>
