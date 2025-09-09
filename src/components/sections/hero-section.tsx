@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className="container grid lg:grid-cols-2 gap-12 items-center">
         <div className="text-center lg:text-left">
           <p className="font-semibold text-primary tracking-wider mb-2">
-            AI equity belongs to the community, not just corporations.
+            Turning ambitious ideas into reality, because AI equity belongs to the community, not just corporations.
           </p>
           <h1 className="font-headline text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter text-primary">
             Building the Future, Together.
@@ -30,7 +30,7 @@ export function HeroSection() {
         </div>
         <div className="relative h-64 lg:h-auto lg:aspect-square rounded-2xl overflow-hidden shadow-2xl">
            <Image
-            src="https://picsum.photos/800/800"
+            src="https://picsum.photos/seed/community/800/800"
             alt="Diverse group of people collaborating on technology"
             fill
             className="object-cover"
