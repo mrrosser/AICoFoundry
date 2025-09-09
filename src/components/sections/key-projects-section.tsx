@@ -5,21 +5,21 @@ import { Badge } from "../ui/badge";
 
 const projects = [
   {
-    logoUrl: "https://picsum.photos/seed/cobalt/200",
+    logoUrl: "https://placehold.co/200x200/000000/FFFFFF/png?text=CC",
     name: "Cobalt Creed",
     description: "An AI-driven platform for optimizing supply chain logistics, reducing costs and environmental impact for global enterprises.",
     cta: null,
     dataAiHint: "technology logo",
   },
   {
-    logoUrl: "https://picsum.photos/seed/takeoff/200",
+    logoUrl: "https://placehold.co/200x200/000000/FFFFFF/png?text=TAI",
     name: "TakeOff AI",
     description: "A generative AI suite for creative professionals, empowering artists and designers with powerful tools for asset creation and ideation.",
     cta: null,
     dataAiHint: "AI logo",
   },
   {
-    logoUrl: "https://picsum.photos/seed/nola/200",
+    logoUrl: "https://placehold.co/200x200/000000/FFFFFF/png?text=NN",
     name: "Neural NOLA",
     description: "A community-driven initiative aimed at fostering AI talent and innovation in the New Orleans tech ecosystem.",
     cta: "Learn More",
