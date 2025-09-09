@@ -2,11 +2,11 @@ import Image from "next/image";
 
 const founders = [
   {
-    name: "Dr. Evelyn Reed",
+    name: "Ray Burrows",
     title: "Chief Executive Officer",
     description: "Visionary leader with a PhD in AI and a passion for building transformative technologies.",
-    imageUrl: "https://picsum.photos/seed/evelyn/400",
-    dataAiHint: "woman portrait"
+    imageUrl: "https://picsum.photos/seed/ray/400",
+    dataAiHint: "man portrait"
   },
   {
     name: "Marcus Thorne",
@@ -16,11 +16,11 @@ const founders = [
     dataAiHint: "man portrait"
   },
   {
-    name: "Lena Petrova",
+    name: "Will Hyams",
     title: "Head of Ventures",
     description: "Strategic thinker with a background in venture capital, dedicated to identifying and nurturing high-growth AI startups.",
-    imageUrl: "https://picsum.photos/seed/lena/400",
-    dataAiHint: "woman portrait professional"
+    imageUrl: "https://picsum.photos/seed/will/400",
+    dataAiHint: "man portrait professional"
   },
 ];
 
