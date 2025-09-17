@@ -17,9 +17,6 @@ export function Header() {
            <Link href="/blog" passHref>
             <Button variant="ghost">Blog</Button>
           </Link>
-          <Link href="#contact" passHref>
-            <Button>Contact Us</Button>
-          </Link>
           <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
             <Button variant="ghost" size="icon">
               <Linkedin className="h-5 w-5" />
