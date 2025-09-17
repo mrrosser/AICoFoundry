@@ -77,8 +77,8 @@ export function ChatSection() {
   return (
     <div className="flex flex-col flex-grow h-full p-4 container mx-auto max-w-3xl">
       <div className="text-center my-8">
-        <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">
-          AI CoFoundry Assistant
+        <h1 className="font-agent text-4xl md:text-5xl font-bold tracking-tight uppercase">
+          AI CoFoundry Agent
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Ask me anything about our mission, projects, and team.

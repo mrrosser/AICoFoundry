@@ -12,6 +12,7 @@ export default {
       fontFamily: {
         body: ['Literata', 'serif'],
         headline: ['Montserrat', 'sans-serif'],
+        agent: ['Orbitron', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
