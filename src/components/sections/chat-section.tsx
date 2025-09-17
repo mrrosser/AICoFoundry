@@ -14,10 +14,11 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { askQuestionAboutAICF } from "@/app/actions";
-import { Loader2, Send, User, Bot } from "lucide-react";
+import { Loader2, Send, UserCircle2 } from "lucide-react";
 import { ScrollArea } from "../ui/scroll-area";
-import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { Avatar, AvatarFallback } from "../ui/avatar";
 import { cn } from "@/lib/utils";
+import { Logo } from "../logo";
 
 const formSchema = z.object({
   question: z.string().min(1, "Question cannot be empty."),
@@ -96,9 +97,7 @@ export function ChatSection() {
               )}
             >
               {message.sender === "ai" && (
-                <Avatar className="h-8 w-8">
-                  <AvatarFallback><Bot className="h-5 w-5"/></AvatarFallback>
-                </Avatar>
+                <Logo className="h-8 w-8" />
               )}
               <div
                 className={cn(
@@ -112,16 +111,14 @@ export function ChatSection() {
               </div>
               {message.sender === "user" && (
                  <Avatar className="h-8 w-8">
-                    <AvatarFallback><User className="h-5 w-5"/></AvatarFallback>
+                    <AvatarFallback><UserCircle2 className="h-5 w-5"/></AvatarFallback>
                  </Avatar>
               )}
             </div>
           ))}
           {isSubmitting && (
             <div className="flex items-start gap-4">
-              <Avatar className="h-8 w-8">
-                <AvatarFallback><Bot className="h-5 w-5"/></AvatarFallback>
-              </Avatar>
+              <Logo className="h-8 w-8" />
               <div className="rounded-lg p-3 bg-muted">
                  <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
               </div>
