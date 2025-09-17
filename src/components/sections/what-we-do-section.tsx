@@ -21,7 +21,7 @@ const services = [
 
 export function WhatWeDoSection() {
   return (
-    <section className="py-20 sm:py-28 bg-card/50">
+    <section id="what-we-do" className="py-20 sm:py-28 bg-card/50">
       <div className="container">
         <div className="text-center mb-12">
           <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">What We Do</h2>

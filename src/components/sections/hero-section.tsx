@@ -20,9 +20,11 @@ export function HeroSection() {
                 Start Your Project <ArrowRight className="ml-2" />
               </Button>
             </Link>
-            <Button size="lg" variant="outline">
-              Learn More
-            </Button>
+            <Link href="#what-we-do" passHref>
+              <Button size="lg" variant="outline">
+                Learn More
+              </Button>
+            </Link>
           </div>
         </div>
         <div className="relative w-full max-w-4xl aspect-video rounded-2xl overflow-hidden shadow-2xl">
