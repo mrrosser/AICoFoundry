@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
+import { Linkedin } from "lucide-react";
 
 export function Header() {
   return (
@@ -12,9 +13,20 @@ export function Header() {
             AI COFOUNDRY
           </span>
         </Link>
-        <Link href="#contact" passHref>
-          <Button>Contact Us</Button>
-        </Link>
+        <div className="flex items-center gap-2">
+           <Link href="/blog" passHref>
+            <Button variant="ghost">Blog</Button>
+          </Link>
+          <Link href="#contact" passHref>
+            <Button>Contact Us</Button>
+          </Link>
+          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
+            <Button variant="ghost" size="icon">
+              <Linkedin className="h-5 w-5" />
+              <span className="sr-only">LinkedIn</span>
+            </Button>
+          </Link>
+        </div>
       </div>
     </header>
   );
