@@ -9,6 +9,13 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import fs from 'fs';
+import path from 'path';
+
+// Read the content of the knowledge base file.
+const aboutAICFPath = path.join(process.cwd(), 'src', 'ai', 'data', 'about-aicf.md');
+const aboutAICFContent = fs.readFileSync(aboutAICFPath, 'utf-8');
+
 
 const AnswerUserQuestionsAboutAICFInputSchema = z.object({
   question: z.string().describe('The question to answer about AI CoFoundry.'),
@@ -28,10 +35,15 @@ const prompt = ai.definePrompt({
   name: 'answerUserQuestionsAboutAICFPrompt',
   input: {schema: AnswerUserQuestionsAboutAICFInputSchema},
   output: {schema: AnswerUserQuestionsAboutAICFOutputSchema},
-  prompt: `You are an AI assistant that answers questions about AI CoFoundry.
+  prompt: `You are an AI assistant for AI CoFoundry. Your role is to answer questions about the company based *only* on the information provided below. Do not make up information. If the answer is not in the provided text, say that you don't have that information.
 
-  Answer the following question about AI CoFoundry:
-  {{question}}`,
+Here is the information about AI CoFoundry:
+---
+${aboutAICFContent}
+---
+
+Now, please answer the following question:
+{{question}}`,
 });
 
 const answerUserQuestionsAboutAICFFlow = ai.defineFlow(
