@@ -12,7 +12,7 @@ export function HeroSection() {
             Building the Future, Together.
           </h1>
           <p className="mt-6 max-w-3xl mx-auto text-lg text-muted-foreground">
-            Turning ambitious ideas into reality, because AI equity belongs to the community, not just corporations. AI CoFoundry is your strategic partner in navigating the complexities of AI integration and venture creation. We turn ambitious ideas into market-leading realities.
+            AI CoFoundry exists to uplift underrepresented founders by launching agentic AI ventures that drive automation. As a minority-owned platform rooted in New Orleans, we are building a new entrepreneurial model, one that trains the next generation of AI-native entrepreneurs, funds bold ideas, and ensures founders retain control of their IP and upside.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Link href="#contact" passHref>
