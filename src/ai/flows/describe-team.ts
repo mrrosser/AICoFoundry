@@ -10,7 +10,7 @@ import {z} from 'genkit';
 
 const MediaObjectSchema = z.object({
   type: z.enum(['image', 'video']),
-  url: z.string().url(),
+  url: z.string(),
   alt: z.string().describe('A short, descriptive alt text for the media.'),
 });
 
@@ -37,22 +37,42 @@ const describeTeamFlow = ai.defineFlow(
       response: [
         {
           type: 'text',
-          content: "Our team is composed of experts in AI, venture capital, and product development. We are passionate about helping founders succeed. Here are a few key members:"
+          content: "Our team is composed of experts in AI, venture capital, and product development. We are passionate about helping founders succeed. Meet the founders:"
         },
         {
           type: 'media',
           content: {
             type: 'image',
-            url: 'https://picsum.photos/seed/person1/400/400',
-            alt: 'Photo of Jane Doe, AI Specialist.'
+            url: '/images/team.jpg',
+            alt: 'The AI CoFoundry Team'
           }
+        },
+        {
+            type: 'text',
+            content: "From left to right: Chris, Hal, and Mike."
         },
         {
             type: 'media',
             content: {
               type: 'image',
-              url: 'https://picsum.photos/seed/person2/400/400',
-              alt: 'Photo of John Smith, Venture Partner.'
+              url: '/images/team-member-1.jpg',
+              alt: 'Photo of Chris, co-founder of AI CoFoundry'
+            }
+        },
+        {
+            type: 'media',
+            content: {
+              type: 'image',
+              url: '/images/team-member-2.jpg',
+              alt: 'Photo of Hal, co-founder of AI CoFoundry'
+            }
+        },
+        {
+            type: 'media',
+            content: {
+              type: 'image',
+              url: '/images/team-member-3.jpg',
+              alt: 'Photo of Mike, co-founder of AI CoFoundry'
             }
         },
         {
