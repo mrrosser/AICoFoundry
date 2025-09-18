@@ -8,7 +8,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <HackathonBanner />
-      <main className="flex-grow flex flex-col">
+      <main className="flex-grow flex items-center justify-center">
         <ChatSection />
       </main>
       <Footer />

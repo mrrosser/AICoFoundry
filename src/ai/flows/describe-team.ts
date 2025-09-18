@@ -43,8 +43,8 @@ const describeTeamFlow = ai.defineFlow(
           type: 'media',
           content: {
             type: 'image',
-            url: '/images/team.jpg',
-            alt: 'The AI CoFoundry Team'
+            url: '/images/what_if_it_works.jpg',
+            alt: 'The AI CoFoundry Team with a sign that says "What If It Works"'
           }
         },
         {
@@ -55,7 +55,7 @@ const describeTeamFlow = ai.defineFlow(
             type: 'media',
             content: {
               type: 'image',
-              url: '/images/team-member-1.jpg',
+              url: '/images/Suman_headshot.jpg',
               alt: 'Photo of Suman, co-founder of AI CoFoundry'
             }
         },
@@ -63,7 +63,7 @@ const describeTeamFlow = ai.defineFlow(
             type: 'media',
             content: {
               type: 'image',
-              url: '/images/team-member-2.jpg',
+              url: '/images/Hal_headshot.jpg',
               alt: 'Photo of Hal, co-founder of AI CoFoundry'
             }
         },
@@ -71,7 +71,7 @@ const describeTeamFlow = ai.defineFlow(
             type: 'media',
             content: {
               type: 'image',
-              url: '/images/team-member-3.jpg',
+              url: '/images/Mike_headshot.jpg',
               alt: 'Photo of Mike, co-founder of AI CoFoundry'
             }
         },
@@ -81,6 +81,14 @@ const describeTeamFlow = ai.defineFlow(
                 type: 'image',
                 url: '/images/team-member-4.jpg',
                 alt: 'Photo of another AI CoFoundry team member'
+            }
+        },
+         {
+            type: 'media',
+            content: {
+                type: 'image',
+                url: '/images/marcus_headshot.jpg',
+                alt: 'Photo of Marcus, another AI CoFoundry team member'
             }
         },
         {

@@ -115,12 +115,12 @@ export function ChatSection() {
   }
 
   return (
-    <div className="flex flex-col flex-grow h-full p-4 container mx-auto max-w-3xl bg-background/50 backdrop-blur-sm rounded-lg border border-white/10 shadow-lg mt-8">
-      <div className="text-center my-8 text-white">
-        <h1 className="font-agent text-4xl md:text-5xl font-bold tracking-tight uppercase">
+    <div className="w-full max-w-2xl mx-auto px-4 flex flex-col h-[75vh]">
+      <div className="text-center my-8">
+        <h1 className="font-agent text-4xl md:text-5xl font-bold tracking-tight uppercase text-foreground">
           AI CoFoundry
         </h1>
-        <p className="mt-4 text-lg text-white/80">
+        <p className="mt-4 text-lg text-muted-foreground">
           Ask me anything about our mission, projects, and team.
         </p>
       </div>
@@ -136,7 +136,7 @@ export function ChatSection() {
               )}
             >
               {message.sender === "ai" && (
-                <div className="h-8 w-8 shrink-0 bg-white rounded-full p-1">
+                <div className="h-8 w-8 shrink-0 bg-background rounded-full p-1 border">
                   <Logo className="h-full w-full" />
                 </div>
               )}
@@ -181,7 +181,7 @@ export function ChatSection() {
           ))}
           {isSubmitting && (
             <div className="flex items-start gap-4">
-              <div className="h-8 w-8 shrink-0 bg-white rounded-full p-1">
+              <div className="h-8 w-8 shrink-0 bg-background rounded-full p-1 border">
                 <Logo className="h-full w-full" />
               </div>
               <div className="rounded-lg p-3 bg-muted">
