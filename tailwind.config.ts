@@ -10,9 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Literata', 'serif'],
-        headline: ['Montserrat', 'sans-serif'],
-        agent: ['Orbitron', 'sans-serif'],
+        body: ['var(--font-literata)', 'serif'],
+        headline: ['var(--font-montserrat)', 'sans-serif'],
+        agent: ['var(--font-orbitron)', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {

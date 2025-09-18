@@ -1,10 +1,22 @@
+
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
-import { Linkedin } from "lucide-react";
+import { Linkedin, Menu, X } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
+import {
+  Sheet,
+  SheetContent,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
 
 export function Header() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
@@ -14,8 +26,10 @@ export function Header() {
             AI COFOUNDRY
           </span>
         </Link>
-        <div className="flex items-center gap-2">
-           <Link href="/blog" passHref>
+        
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-2">
+          <Link href="/blog" passHref>
             <Button variant="ghost">Blog</Button>
           </Link>
           <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
@@ -25,6 +39,44 @@ export function Header() {
             </Button>
           </Link>
           <ModeToggle />
+        </nav>
+
+        {/* Mobile Navigation */}
+        <div className="md:hidden">
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+            <SheetTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-6 w-6" />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[240px]">
+              <div className="flex flex-col h-full">
+                <div className="flex items-center justify-between pb-4 border-b">
+                   <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Logo className="h-6 w-6" />
+                      <span className="font-bold font-headline text-md tracking-wider text-primary">
+                        AI COFOUNDRY
+                      </span>
+                    </Link>
+                </div>
+                <nav className="flex flex-col gap-4 mt-6">
+                  <Link href="/blog" passHref>
+                    <Button variant="ghost" className="w-full justify-start" onClick={() => setIsMobileMenuOpen(false)}>Blog</Button>
+                  </Link>
+                  <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
+                    <Button variant="ghost" className="w-full justify-start" onClick={() => setIsMobileMenuOpen(false)}>
+                      <Linkedin className="h-5 w-5 mr-2" />
+                      LinkedIn
+                    </Button>
+                  </Link>
+                </nav>
+                <div className="mt-auto pt-4 border-t">
+                  <ModeToggle />
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
     </header>
