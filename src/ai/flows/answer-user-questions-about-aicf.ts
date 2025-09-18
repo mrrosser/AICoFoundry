@@ -1,4 +1,3 @@
-'use server';
 /**
  * @fileOverview A flow that answers user questions about AI CoFoundry.
  * It acts as a router, delegating to specialized flows based on user intent.
@@ -24,9 +23,14 @@ export const AnswerUserQuestionsAboutAICFInputSchema = z.object({
 });
 export type AnswerUserQuestionsAboutAICFInput = z.infer<typeof AnswerUserQuestionsAboutAICFInputSchema>;
 
+const TeamInfoOutputSchema = z.object({
+  type: z.literal('teamInfo'),
+  content: DescribeTeamOutputSchema.shape.response,
+});
+
 export const AnswerUserQuestionsAboutAICFOutputSchema = z.union([
     z.object({ type: z.literal('answer'), content: z.string().describe('The plain text answer to the question.') }),
-    DescribeTeamOutputSchema.transform(output => ({ type: 'teamInfo' as const, content: output.response })),
+    TeamInfoOutputSchema,
 ]);
 export type AnswerUserQuestionsAboutAICFOutput = z.infer<typeof AnswerUserQuestionsAboutAICFOutputSchema>;
 

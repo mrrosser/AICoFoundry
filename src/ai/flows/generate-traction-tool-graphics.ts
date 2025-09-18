@@ -1,5 +1,3 @@
-'use server';
-
 /**
  * @fileOverview An AI tool to generate graphics for the traction tool section of the landing page.
  *

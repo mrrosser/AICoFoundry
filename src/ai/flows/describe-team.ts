@@ -1,4 +1,3 @@
-'use server';
 /**
  * @fileOverview A flow that provides information about the AI CoFoundry team, including rich media.
  *
