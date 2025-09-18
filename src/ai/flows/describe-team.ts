@@ -49,15 +49,7 @@ const describeTeamFlow = ai.defineFlow(
         },
         {
             type: 'text',
-            content: "From left to right: Chris, Hal, and Mike."
-        },
-        {
-            type: 'media',
-            content: {
-              type: 'image',
-              url: '/images/team-member-1.jpg',
-              alt: 'Photo of Chris, co-founder of AI CoFoundry'
-            }
+            content: "From left to right: Hal, Mike, and Suman."
         },
         {
             type: 'media',
@@ -73,6 +65,14 @@ const describeTeamFlow = ai.defineFlow(
               type: 'image',
               url: '/images/team-member-3.jpg',
               alt: 'Photo of Mike, co-founder of AI CoFoundry'
+            }
+        },
+        {
+            type: 'media',
+            content: {
+              type: 'image',
+              url: '/images/team-member-1.jpg',
+              alt: 'Photo of Suman, co-founder of AI CoFoundry'
             }
         },
         {
