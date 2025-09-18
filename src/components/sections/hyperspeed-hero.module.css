@@ -1,0 +1,90 @@
+:root {
+  --hero-height: 100vh;
+  --bg-sat: 1.25;
+  --bg-blur: 12px;
+}
+
+/* Layout */
+.hero {
+  position: relative;
+  height: 100%;
+  flex-grow: 1;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #05060e;
+}
+.hero > canvas,
+.hero .gradientBg {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  width: 100% !important;
+}
+.hero > canvas { z-index: 2; display:block; pointer-events:none; }
+.heroContent { position:absolute; inset:0; z-index:3; color:white; }
+
+.gradientBg {
+  z-index: 1;
+  filter: saturate(var(--bg-sat));
+  background:
+    radial-gradient(120% 120% at 50% 50%, #0b0f28 0%, #090a1a 55%, #05060e 100%),
+    linear-gradient(120deg,
+      rgba(255, 0, 128, .18) 0%,
+      rgba(0, 255, 234, .18) 30%,
+      rgba(255, 231, 54, .18) 60%,
+      rgba(117, 0, 255, .18) 100%);
+  background-blend-mode: screen, normal;
+}
+.gradientBg::before,
+.gradientBg::after {
+  content: "";
+  position: absolute; inset: -10vmax;
+  pointer-events: none;
+}
+/* Streak ring (geometric + defined) */
+.gradientBg::before {
+  background:
+    repeating-conic-gradient(from var(--angle, 0deg) at 50% 50%,
+      rgba(255,255,255,.0) 0deg 2deg,
+      rgba(255,255,255,.09) 2deg 4deg),
+    radial-gradient(120% 120% at 50% 50%,
+      rgba(255,255,255,.10) 0%,
+      rgba(255,255,255,.03) 60%,
+      rgba(0,0,0,0) 100%);
+  mix-blend-mode: screen;
+  transform: translateZ(0);
+  animation: rotateRings 18s linear infinite, zoomPulse 8s ease-in-out infinite;
+  filter: blur(0.6px);
+}
+/* Prismatic sweep for subtle color travel */
+.gradientBg::after {
+  background:
+    conic-gradient(from calc(var(--angle,0deg) * -1) at 50% 50%,
+      rgba(255,0,128,.12),
+      rgba(0,255,234,.12),
+      rgba(255,231,54,.12),
+      rgba(117,0,255,.12),
+      rgba(255,0,128,.12));
+  mix-blend-mode: screen;
+  animation: rotateRings 22s linear infinite reverse, shift 14s ease-in-out infinite alternate;
+  filter: blur(var(--bg-blur));
+}
+@keyframes rotateRings {
+  to { --angle: 360deg; transform: rotate(360deg); }
+}
+@keyframes zoomPulse {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  50%     { transform: scale(1.12) rotate(90deg); }
+}
+@keyframes shift {
+  0%   { opacity: .85; }
+  50%  { opacity: 1; }
+  100% { opacity: .85; }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .gradientBg::before,
+  .gradientBg::after { animation: none; }
+}

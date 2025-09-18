@@ -1,7 +1,8 @@
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { HackathonBanner } from "@/components/hackathon-banner";
-import { ChatSection } from "@/components/sections/chat-section";
+import { HyperspeedHero } from "@/components/sections/hyperspeed-hero";
+
 
 export default function Home() {
   return (
@@ -9,7 +10,7 @@ export default function Home() {
       <Header />
       <HackathonBanner />
       <main className="flex-grow flex flex-col">
-        <ChatSection />
+        <HyperspeedHero />
       </main>
       <Footer />
     </div>
