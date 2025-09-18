@@ -2,7 +2,7 @@
  * @fileOverview A flow that provides information about the AI CoFoundry team, including rich media.
  *
  * - describeTeam - A function that returns details about the team.
- * - DescribeTeamOutput - The return type for the describeTeam function.
+ * - DescribeTeamOutput - the return type for the describeTeam function.
  */
 
 import {ai} from '@/ai/genkit';
@@ -49,7 +49,15 @@ const describeTeamFlow = ai.defineFlow(
         },
         {
             type: 'text',
-            content: "From left to right: Hal, Mike, and Suman."
+            content: "Here are some of our team members:"
+        },
+        {
+            type: 'media',
+            content: {
+              type: 'image',
+              url: '/images/team-member-1.jpg',
+              alt: 'Photo of Suman, co-founder of AI CoFoundry'
+            }
         },
         {
             type: 'media',
@@ -65,14 +73,6 @@ const describeTeamFlow = ai.defineFlow(
               type: 'image',
               url: '/images/team-member-3.jpg',
               alt: 'Photo of Mike, co-founder of AI CoFoundry'
-            }
-        },
-        {
-            type: 'media',
-            content: {
-              type: 'image',
-              url: '/images/team-member-1.jpg',
-              alt: 'Photo of Suman, co-founder of AI CoFoundry'
             }
         },
         {
