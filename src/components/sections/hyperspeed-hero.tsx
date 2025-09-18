@@ -171,12 +171,28 @@ export function HyperspeedHero() {
       bubbles.reset();
 
       const centers = [
-        [0.5 + 0.25 * Math.sin(t * 0.7), 0.6 + 0.22 * Math.cos(t * 0.9), 0.5 + 0.15 * Math.sin(t * 0.5)],
-        [0.3 + 0.25 * Math.cos(t * 0.6), 0.3 + 0.22 * Math.sin(t * 0.8), 0.6 + 0.15 * Math.cos(t * 0.4)],
-        [0.7 + 0.24 * Math.sin(t * 0.75), 0.3 + 0.21 * Math.cos(t * 0.65), 0.4 + 0.15 * Math.sin(t * 0.55)],
-        [0.5 + 0.22 * Math.cos(t * 0.5), 0.4 + 0.20 * Math.sin(t * 0.7), 0.3 + 0.18 * Math.cos(t * 0.45)]
+        new THREE.Vector3(
+          0.5 + 0.25 * Math.sin(t * 0.7), 
+          0.6 + 0.22 * Math.cos(t * 0.9), 
+          0.5 + 0.15 * Math.sin(t * 0.5)
+        ),
+        new THREE.Vector3(
+          0.3 + 0.25 * Math.cos(t * 0.6), 
+          0.3 + 0.22 * Math.sin(t * 0.8), 
+          0.6 + 0.15 * Math.cos(t * 0.4)
+        ),
+        new THREE.Vector3(
+          0.7 + 0.24 * Math.sin(t * 0.75), 
+          0.3 + 0.21 * Math.cos(t * 0.65), 
+          0.4 + 0.15 * Math.sin(t * 0.55)
+        ),
+        new THREE.Vector3(
+          0.5 + 0.22 * Math.cos(t * 0.5), 
+          0.4 + 0.20 * Math.sin(t * 0.7), 
+          0.3 + 0.18 * Math.cos(t * 0.45)
+        ),
       ];
-      centers.forEach(c => bubbles.addBall(new THREE.Vector3(c[0], c[1], c[2]), strength, subtract));
+      centers.forEach(c => bubbles.addBall(c, strength, subtract));
     }
 
     function animateRigs(t: number) {
