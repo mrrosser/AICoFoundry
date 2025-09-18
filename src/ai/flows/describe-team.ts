@@ -76,6 +76,14 @@ const describeTeamFlow = ai.defineFlow(
             }
         },
         {
+            type: 'media',
+            content: {
+                type: 'image',
+                url: '/images/team-member-4.jpg',
+                alt: 'Photo of another AI CoFoundry team member'
+            }
+        },
+        {
             type: 'text',
             content: "We also have a short video introducing our mission and team culture."
         },
