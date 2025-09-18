@@ -3,6 +3,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
+import { AnimatedBackground } from '@/components/animated-background';
 
 export const metadata: Metadata = {
   title: 'AICF Landing',
@@ -30,7 +31,12 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          {children}
+          <div className="relative min-h-screen">
+            <AnimatedBackground />
+            <div className="relative z-10">
+              {children}
+            </div>
+          </div>
           <Toaster />
         </ThemeProvider>
       </body>

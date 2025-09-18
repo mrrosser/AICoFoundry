@@ -89,10 +89,90 @@ export default {
             height: '0',
           },
         },
+        'gradient': {
+          '0%': {
+            'background-position': '0% 50%',
+          },
+          '50%': {
+            'background-position': '100% 50%',
+          },
+          '100%': {
+            'background-position': '0% 50%',
+          },
+        },
+        'blob-1': {
+          '0%, 100%': {
+            transform: 'translate(0, 0) scale(1)',
+            opacity: '0.6'
+          },
+          '25%': {
+            transform: 'translate(25%, 25%) scale(1.3)',
+            opacity: '0.8'
+          },
+          '50%': {
+            transform: 'translate(-15%, 35%) scale(0.8)',
+            opacity: '0.6'
+          },
+          '75%': {
+            transform: 'translate(-25%, 15%) scale(1.2)',
+            opacity: '0.8'
+          }
+        },
+        'blob-2': {
+          '0%, 100%': {
+            transform: 'translate(0, 0) scale(1)',
+            opacity: '0.6'
+          },
+          '33%': {
+            transform: 'translate(-25%, -25%) scale(1.3)',
+            opacity: '0.8'
+          },
+          '66%': {
+            transform: 'translate(25%, 25%) scale(0.8)',
+            opacity: '0.6'
+          }
+        },
+        'blob-3': {
+          '0%, 100%': {
+            transform: 'translate(0, 0) scale(1)',
+            opacity: '0.6'
+          },
+          '33%': {
+            transform: 'translate(25%, -25%) scale(1.3)',
+            opacity: '0.8'
+          },
+          '66%': {
+            transform: 'translate(-25%, 25%) scale(0.8)',
+            opacity: '0.6'
+          }
+        },
+        'blob-4': {
+          '0%, 100%': {
+            transform: 'translate(0, 0) scale(1)',
+            opacity: '0.6'
+          },
+          '25%': {
+            transform: 'translate(-30%, 25%) scale(1.3)',
+            opacity: '0.8'
+          },
+          '50%': {
+            transform: 'translate(30%, -25%) scale(0.8)',
+            opacity: '0.6'
+          },
+          '75%': {
+            transform: 'translate(-25%, -30%) scale(1.2)',
+            opacity: '0.8'
+          }
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'gradient': 'gradient 8s ease infinite',
+        'blob-1': 'blob-1 15s ease-in-out infinite',
+        'blob-2': 'blob-2 14s ease-in-out infinite',
+        'blob-3': 'blob-3 13s ease-in-out infinite',
+        'blob-4': 'blob-4 12s ease-in-out infinite',
       },
     },
   },
