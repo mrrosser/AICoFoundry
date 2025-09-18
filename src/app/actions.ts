@@ -1,10 +1,9 @@
 "use server";
 
 import * as z from "zod";
-import { promises as fs } from "fs";
-import path from "path";
 import { answerUserQuestionsAboutAICF } from "@/ai/flows/answer-user-questions-about-aicf";
 import { generateTractionToolGraphics } from "@/ai/flows/generate-traction-tool-graphics";
+import { appendToStore } from "@/lib/local-store";
 
 // Contact Form Action
 const contactFormSchema = z.object({
@@ -20,22 +19,7 @@ export async function submitContactForm(values: z.infer<typeof contactFormSchema
       ...validatedData,
       submittedAt: new Date().toISOString(),
     };
-
-    const filePath = path.join(process.cwd(), 'contact_submissions.json');
-    let submissions = [];
-
-    try {
-      const fileContent = await fs.readFile(filePath, 'utf-8');
-      submissions = JSON.parse(fileContent);
-    } catch (error: any) {
-      if (error.code !== 'ENOENT') { // ENOENT means file does not exist, which is fine
-        throw error;
-      }
-    }
-
-    submissions.push(submission);
-    await fs.writeFile(filePath, JSON.stringify(submissions, null, 2));
-
+    await appendToStore('contact_submissions.json', submission);
     return { success: true };
   } catch (error) {
     console.error("Error submitting contact form:", error);
@@ -55,22 +39,7 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
       ...validatedData,
       submittedAt: new Date().toISOString(),
     };
-
-    const filePath = path.join(process.cwd(), 'hackathon_signups.json');
-    let submissions = [];
-
-    try {
-      const fileContent = await fs.readFile(filePath, 'utf-8');
-      submissions = JSON.parse(fileContent);
-    } catch (error: any) {
-      if (error.code !== 'ENOENT') {
-        throw error;
-      }
-    }
-
-    submissions.push(submission);
-    await fs.writeFile(filePath, JSON.stringify(submissions, null, 2));
-
+    await appendToStore('hackathon_signups.json', submission);
     return { success: true };
   } catch (error) {
     console.error("Error submitting hackathon signup:", error);
@@ -78,12 +47,11 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
   }
 }
 
-
-// Ask Gemini Action
+// Ask AI Action
 export async function askQuestionAboutAICF(question: string) {
   try {
     const result = await answerUserQuestionsAboutAICF({ question });
-    return { answer: result.answer };
+    return result;
   } catch (error) {
     console.error("Error asking question:", error);
     return { error: "Failed to get an answer." };

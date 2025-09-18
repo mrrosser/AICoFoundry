@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "./ui/button";
 import { Logo } from "./logo";
 import { Linkedin } from "lucide-react";
+import { ModeToggle } from "./mode-toggle";
 
 export function Header() {
   return (
@@ -23,6 +24,7 @@ export function Header() {
               <span className="sr-only">LinkedIn</span>
             </Button>
           </Link>
+          <ModeToggle />
         </div>
       </div>
     </header>

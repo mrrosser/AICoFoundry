@@ -19,15 +19,30 @@ import { ScrollArea } from "../ui/scroll-area";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { cn } from "@/lib/utils";
 import { Logo } from "../logo";
+import Image from 'next/image';
 
 const formSchema = z.object({
   question: z.string().min(1, "Question cannot be empty."),
 });
 
+type MediaContent = {
+  type: 'image' | 'video';
+  url: string;
+  alt: string;
+}
+
 type Message = {
-  text: string;
+  id: string;
   sender: "user" | "ai";
+  content: Array<{
+    type: 'text' | 'media';
+    data: string | MediaContent;
+  }>
 };
+
+function generateId() {
+  return Math.random().toString(36).substr(2, 9);
+}
 
 export function ChatSection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -52,22 +67,46 @@ export function ChatSection() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    const userMessage: Message = { text: values.question, sender: "user" };
+    const userMessage: Message = {
+      id: generateId(),
+      sender: "user",
+      content: [{ type: 'text', data: values.question }]
+    };
     setMessages((prev) => [...prev, userMessage]);
     form.reset();
 
     try {
       const result = await askQuestionAboutAICF(values.question);
-      if (result.answer) {
-        const aiMessage: Message = { text: result.answer, sender: "ai" };
-        setMessages((prev) => [...prev, aiMessage]);
-      } else {
-        throw new Error("Failed to get an answer.");
+      
+      if ('error' in result) {
+        throw new Error(result.error);
       }
+
+      const aiMessage: Message = {
+        id: generateId(),
+        sender: 'ai',
+        content: []
+      };
+
+      if (result.type === 'answer') {
+        aiMessage.content.push({ type: 'text', data: result.content });
+      } else if (result.type === 'teamInfo') {
+        result.content.forEach(item => {
+          if (item.type === 'text') {
+            aiMessage.content.push({ type: 'text', data: item.content });
+          } else if (item.type === 'media') {
+            aiMessage.content.push({ type: 'media', data: item.content });
+          }
+        });
+      }
+      
+      setMessages((prev) => [...prev, aiMessage]);
+
     } catch (err) {
       const errorMessage: Message = {
-        text: "Sorry, I couldn't get an answer for that. Please try again.",
+        id: generateId(),
         sender: "ai",
+        content: [{ type: 'text', data: "Sorry, I couldn't get an answer for that. Please try again." }]
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
@@ -88,29 +127,51 @@ export function ChatSection() {
       
       <ScrollArea className="flex-grow mb-4 pr-4" ref={scrollAreaRef}>
         <div className="space-y-6">
-          {messages.map((message, index) => (
+          {messages.map((message) => (
             <div
-              key={index}
+              key={message.id}
               className={cn(
                 "flex items-start gap-4",
                 message.sender === "user" ? "justify-end" : ""
               )}
             >
               {message.sender === "ai" && (
-                <Logo className="h-8 w-8" />
+                <Logo className="h-8 w-8 shrink-0" />
               )}
-              <div
-                className={cn(
-                  "rounded-lg p-3 max-w-md",
-                  message.sender === "user"
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted"
-                )}
-              >
-                <p className="text-sm">{message.text}</p>
+              <div className="flex flex-col gap-2">
+                {message.content.map((item, index) => (
+                  <div
+                    key={index}
+                    className={cn(
+                      "rounded-lg p-3 max-w-md",
+                      message.sender === "user"
+                        ? "bg-primary text-primary-foreground"
+                        : "bg-muted"
+                    )}
+                  >
+                    {item.type === 'text' && (
+                       <p className="text-sm">{item.data as string}</p>
+                    )}
+                    {item.type === 'media' && (
+                      <div className="w-full">
+                        {(item.data as MediaContent).type === 'image' ? (
+                          <Image 
+                            src={(item.data as MediaContent).url} 
+                            alt={(item.data as MediaContent).alt}
+                            width={400}
+                            height={400}
+                            className="rounded-md object-cover"
+                          />
+                        ) : (
+                          <video src={(item.data as MediaContent).url} controls className="rounded-md w-full" />
+                        )}
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
               {message.sender === "user" && (
-                 <Avatar className="h-8 w-8">
+                 <Avatar className="h-8 w-8 shrink-0">
                     <AvatarFallback><UserCircle2 className="h-5 w-5"/></AvatarFallback>
                  </Avatar>
               )}
