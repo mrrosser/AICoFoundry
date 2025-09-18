@@ -5,6 +5,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { ArrowRight } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Blog | AI CoFoundry',
+  description: 'Thoughts, news, and insights from the AI CoFoundry team on AI, venture building, and the future of technology.',
+};
+
 
 export default function Blog() {
   const allPostsData = getSortedPostsData();

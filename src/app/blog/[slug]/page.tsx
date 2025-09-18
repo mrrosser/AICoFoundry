@@ -4,6 +4,7 @@ import { Footer } from '@/components/footer';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
+import type { Metadata } from 'next';
 
 export async function generateStaticParams() {
   const paths = getAllPostIds();
@@ -12,11 +13,37 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
     const postData = await getPostData(params.slug);
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+    const fullUrl = `${siteUrl}/blog/${params.slug}`;
+
     return {
       title: postData.title,
       description: postData.excerpt,
+      openGraph: {
+        title: postData.title,
+        description: postData.excerpt,
+        url: fullUrl,
+        type: 'article',
+        images: [
+          {
+            url: `${siteUrl}/og-image.png`, // A generic OG image for posts
+            width: 1200,
+            height: 630,
+            alt: 'AI CoFoundry Blog Post',
+          },
+        ],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: postData.title,
+        description: postData.excerpt,
+        images: [`${siteUrl}/og-image.png`],
+      },
+      alternates: {
+        canonical: fullUrl,
+      },
     };
   }
 
