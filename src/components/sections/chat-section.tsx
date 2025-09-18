@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -14,7 +15,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { askQuestionAboutAICF } from "@/app/actions";
-import { Loader2, Send, UserCircle2 } from "lucide-react";
+import { Loader2, Send, UserCircle2, X } from "lucide-react";
 import { ScrollArea } from "../ui/scroll-area";
 import { Avatar, AvatarFallback } from "../ui/avatar";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,11 @@ function generateId() {
   return Math.random().toString(36).substr(2, 9);
 }
 
-export function ChatSection() {
+interface ChatSectionProps {
+  onClose: () => void;
+}
+
+export function ChatSection({ onClose }: ChatSectionProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -115,7 +120,11 @@ export function ChatSection() {
   }
 
   return (
-    <div className="w-full max-w-2xl mx-auto px-4 flex flex-col h-[75vh]">
+    <div className="w-full max-w-2xl mx-auto px-4 flex flex-col h-[75vh] relative">
+       <Button variant="ghost" size="icon" className="absolute top-0 right-4" onClick={onClose}>
+        <X className="h-5 w-5" />
+        <span className="sr-only">Close chat</span>
+      </Button>
       <div className="text-center my-8">
         <h1 className="font-agent text-4xl md:text-5xl font-bold tracking-tight uppercase text-foreground">
           AI CoFoundry
