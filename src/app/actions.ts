@@ -1,7 +1,6 @@
 "use server";
 
 import * as z from "zod";
-import { answerUserQuestionsAboutAICF } from "@/ai/flows/answer-user-questions-about-aicf";
 import { generateTractionToolGraphics } from "@/ai/flows/generate-traction-tool-graphics";
 import { appendToStore } from "@/lib/local-store";
 import { appendToGoogleSheet } from "@/lib/google-sheets";
@@ -69,16 +68,6 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
   }
 }
 
-// Ask AI Action
-export async function askQuestionAboutAICF(question: string) {
-  try {
-    const result = await answerUserQuestionsAboutAICF({ question });
-    return result;
-  } catch (error) {
-    console.error("Error asking question:", error);
-    return { error: "Failed to get an answer." };
-  }
-}
 
 // Generate Traction Graphic Action
 export async function generateGraphic(customerQuote: string, financialData: string) {
