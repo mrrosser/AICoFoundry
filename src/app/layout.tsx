@@ -69,9 +69,6 @@ export const metadata: Metadata = {
     images: [siteConfig.ogImage],
     creator: "@aicofoundry", // Replace with your actual Twitter handle
   },
-  icons: {
-    icon: "/favicon.ico", // Ensure you have a favicon in your public folder
-  },
   alternates: {
     canonical: siteConfig.url,
   },

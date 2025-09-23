@@ -9,11 +9,10 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <HackathonBanner />
       <main className="flex-grow flex flex-col items-center justify-center">
         <div className="container text-center py-12">
            <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
-            Talk to AICoFoundry
+            Talk to AI CoFoundry
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Have questions about AI CoFoundry? Our AI can help.
@@ -23,6 +22,7 @@ export default function Home() {
           </div>
         </div>
       </main>
+      <HackathonBanner />
       <Footer />
     </div>
   );
