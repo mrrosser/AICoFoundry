@@ -1,9 +1,9 @@
 "use server";
 
 import * as z from "zod";
-import { generateTractionToolGraphics } from "@/ai/flows/generate-traction-tool-graphics";
 import { appendToStore } from "@/lib/local-store";
 import { appendToGoogleSheet } from "@/lib/google-sheets";
+import { askAi } from "@/ai/flows/ask-ai-flow";
 
 // Contact Form Action
 const contactFormSchema = z.object({
@@ -69,13 +69,13 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
 }
 
 
-// Generate Traction Graphic Action
-export async function generateGraphic(customerQuote: string, financialData: string) {
+// Ask AI Action
+export async function askAiAction(question: string) {
   try {
-    const result = await generateTractionToolGraphics({ customerQuote, financialData });
-    return { graphicDataUri: result.graphicDataUri };
+    const answer = await askAi({ question });
+    return { answer };
   } catch (error) {
-    console.error("Error generating graphic:", error);
-    return { error: "Failed to generate graphic." };
+    console.error("Error asking AI:", error);
+    return { error: "Failed to get an answer from the AI." };
   }
 }
