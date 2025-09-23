@@ -4,7 +4,6 @@
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { HackathonBanner } from "@/components/hackathon-banner";
-import { AskAiWidget } from "@/components/ask-ai-widget";
 
 export default function Home() {
   return (
@@ -19,7 +18,6 @@ export default function Home() {
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             We uplift underrepresented founders by launching agentic AI ventures that drive automation.
           </p>
-          <AskAiWidget />
         </div>
       </main>
       <Footer />
