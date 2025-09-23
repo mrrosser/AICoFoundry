@@ -4,6 +4,7 @@ import * as z from "zod";
 import { answerUserQuestionsAboutAICF } from "@/ai/flows/answer-user-questions-about-aicf";
 import { generateTractionToolGraphics } from "@/ai/flows/generate-traction-tool-graphics";
 import { appendToStore } from "@/lib/local-store";
+import { appendToGoogleSheet } from "@/lib/google-sheets";
 
 // Contact Form Action
 const contactFormSchema = z.object({
@@ -39,7 +40,28 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
       ...validatedData,
       submittedAt: new Date().toISOString(),
     };
+    
+    // First, save to the local JSON file
     await appendToStore('hackathon_signups.json', submission);
+
+    // Then, attempt to save to Google Sheets
+    try {
+      if (
+        process.env.GOOGLE_SHEET_ID &&
+        process.env.GOOGLE_SHEET_NAME &&
+        process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL &&
+        process.env.GOOGLE_PRIVATE_KEY
+      ) {
+        await appendToGoogleSheet([submission.submittedAt, submission.email]);
+      } else {
+        console.warn("Google Sheets environment variables are not set. Skipping sync.");
+      }
+    } catch (sheetError) {
+      // Log the error but don't fail the entire operation
+      // The primary data store (JSON file) has succeeded.
+      console.error("Error syncing to Google Sheets:", sheetError);
+    }
+
     return { success: true };
   } catch (error) {
     console.error("Error submitting hackathon signup:", error);
