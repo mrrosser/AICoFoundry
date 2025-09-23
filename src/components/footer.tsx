@@ -10,7 +10,7 @@ export function Footer() {
           © {new Date().getFullYear()} AI CoFoundry. All rights reserved.
         </p>
         <div className="flex items-center gap-4">
-          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
+          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank">
             <Button variant="ghost" size="icon">
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
