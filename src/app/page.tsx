@@ -13,7 +13,7 @@ export default function Home() {
       <main className="flex-grow flex flex-col items-center justify-center">
         <div className="container text-center py-12">
            <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
-            Ask Our AI Assistant
+            Talk to AICoFoundry
           </h1>
           <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
             Have questions about AI CoFoundry? Our AI can help.
