@@ -37,10 +37,8 @@ export default function Blog() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">{excerpt}</p>
-                  <Link href={`/blog/${id}`} legacyBehavior passHref>
-                    <a className={cn(buttonVariants({ variant: "secondary" }))}>
+                  <Link href={`/blog/${id}`} className={cn(buttonVariants({ variant: "secondary" }))}>
                       Read More <ArrowRight className="ml-2 h-4 w-4" />
-                    </a>
                   </Link>
                 </CardContent>
               </Card>
