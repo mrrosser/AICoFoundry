@@ -20,9 +20,11 @@ export default function Home() {
           <div className="mt-8">
             <elevenlabs-convai agent-id="agent_3701k5f4rp0wf9jbze3pwte684pj"></elevenlabs-convai>
           </div>
+          <div className="mt-8">
+            <HackathonBanner />
+          </div>
         </div>
       </main>
-      <HackathonBanner />
       <Footer />
     </div>
   );
