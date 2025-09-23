@@ -3,7 +3,6 @@
 import * as z from "zod";
 import { appendToStore } from "@/lib/local-store";
 import { appendToGoogleSheet } from "@/lib/google-sheets";
-import { askAi } from "@/ai/flows/ask-ai-flow";
 
 // Contact Form Action
 const contactFormSchema = z.object({
@@ -65,17 +64,5 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
   } catch (error) {
     console.error("Error submitting hackathon signup:", error);
     return { success: false, error: "An error occurred while signing up." };
-  }
-}
-
-
-// Ask AI Action
-export async function askAiAction(question: string) {
-  try {
-    const answer = await askAi({ question });
-    return { answer };
-  } catch (error) {
-    console.error("Error asking AI:", error);
-    return { error: "Failed to get an answer from the AI." };
   }
 }

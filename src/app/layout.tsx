@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { InteractiveBackground } from '@/components/interactive-background';
 import { Montserrat, Literata, Orbitron } from 'next/font/google';
+import Script from 'next/script';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -104,6 +105,11 @@ export default function RootLayout({
           </div>
           <Toaster />
         </ThemeProvider>
+        <Script
+          src="https://unpkg.com/@elevenlabs/convai-widget-embed"
+          async
+          type="text/javascript"
+        />
       </body>
     </html>
   );
