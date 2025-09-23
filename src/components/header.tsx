@@ -29,10 +29,10 @@ export function Header() {
         
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-2">
-          <Link href="/blog" passHref>
+          <Link href="/blog">
             <Button variant="ghost">Blog</Button>
           </Link>
-          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
+          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank">
             <Button variant="ghost" size="icon">
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
@@ -61,11 +61,11 @@ export function Header() {
                     </Link>
                 </div>
                 <nav className="flex flex-col gap-4 mt-6">
-                  <Link href="/blog" passHref>
-                    <Button variant="ghost" className="w-full justify-start" onClick={() => setIsMobileMenuOpen(false)}>Blog</Button>
+                  <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Button variant="ghost" className="w-full justify-start">Blog</Button>
                   </Link>
-                  <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" passHref target="_blank">
-                    <Button variant="ghost" className="w-full justify-start" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Button variant="ghost" className="w-full justify-start">
                       <Linkedin className="h-5 w-5 mr-2" />
                       LinkedIn
                     </Button>
