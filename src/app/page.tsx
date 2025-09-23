@@ -12,12 +12,7 @@ export default function Home() {
       <HackathonBanner />
       <main className="flex-grow flex items-center justify-center">
         <div className="container text-center">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold tracking-tight">
-            Welcome to AI CoFoundry
-          </h1>
-          <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            We uplift underrepresented founders by launching agentic AI ventures that drive automation.
-          </p>
+          <elevenlabs-convai agent-id="agent_3701k5f4rp0wf9jbze3pwte684pj"></elevenlabs-convai>
         </div>
       </main>
       <Footer />

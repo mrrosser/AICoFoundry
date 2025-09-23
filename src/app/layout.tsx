@@ -105,6 +105,7 @@ export default function RootLayout({
           </div>
           <Toaster />
         </ThemeProvider>
+        <Script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></Script>
       </body>
     </html>
   );
