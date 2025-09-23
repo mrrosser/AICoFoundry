@@ -33,13 +33,20 @@ export function AskAiWidget() {
   }, []);
 
 
-  const handleButtonClick = () => {
-    const widget = document.querySelector('elevenlabs-convai') as any;
-    if (widget && typeof widget.open === 'function') {
-      widget.open();
-      setIsWidgetOpen(true);
-    } else {
-      console.error('ElevenLabs Convai widget not found or .open() method is not available.');
+  const handleButtonClick = async () => {
+    try {
+      // Wait until the custom element is defined and ready
+      await customElements.whenDefined('elevenlabs-convai');
+      
+      const widget = document.querySelector('elevenlabs-convai') as any;
+      if (widget && typeof widget.open === 'function') {
+        widget.open();
+        setIsWidgetOpen(true);
+      } else {
+        throw new Error('ElevenLabs Convai widget not found or .open() method is not available.');
+      }
+    } catch (error) {
+       console.error(error);
     }
   };
 
