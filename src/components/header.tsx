@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
 import { Logo } from "./logo";
 import { Linkedin, Menu, X } from "lucide-react";
 import { ModeToggle } from "./mode-toggle";
@@ -29,14 +29,14 @@ export function Header() {
         
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-2">
-          <Link href="/blog">
-            <Button variant="ghost">Blog</Button>
+          <Link href="/blog" legacyBehavior passHref>
+            <a className={cn(buttonVariants({ variant: "ghost" }))}>Blog</a>
           </Link>
-          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank">
-            <Button variant="ghost" size="icon">
+          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" legacyBehavior passHref>
+            <a target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
-            </Button>
+            </a>
           </Link>
           <ModeToggle />
         </nav>
@@ -61,14 +61,14 @@ export function Header() {
                     </Link>
                 </div>
                 <nav className="flex flex-col gap-4 mt-6">
-                  <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Button variant="ghost" className="w-full justify-start">Blog</Button>
+                  <Link href="/blog" legacyBehavior passHref>
+                    <a onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>Blog</a>
                   </Link>
-                  <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Button variant="ghost" className="w-full justify-start">
+                  <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" legacyBehavior passHref>
+                    <a target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>
                       <Linkedin className="h-5 w-5 mr-2" />
                       LinkedIn
-                    </Button>
+                    </a>
                   </Link>
                 </nav>
                 <div className="mt-auto pt-4 border-t">

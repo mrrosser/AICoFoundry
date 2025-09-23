@@ -1,11 +1,13 @@
+
 import { getSortedPostsData } from '@/lib/posts';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import type { Metadata } from 'next';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Blog | AI CoFoundry',
@@ -35,10 +37,10 @@ export default function Blog() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-muted-foreground mb-4">{excerpt}</p>
-                  <Link href={`/blog/${id}`} passHref>
-                    <Button variant="secondary">
+                  <Link href={`/blog/${id}`} legacyBehavior passHref>
+                    <a className={cn(buttonVariants({ variant: "secondary" }))}>
                       Read More <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
+                    </a>
                   </Link>
                 </CardContent>
               </Card>

@@ -1,6 +1,8 @@
+
 import { Linkedin } from "lucide-react";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { Button, buttonVariants } from "./ui/button";
+import { cn } from "@/lib/utils";
 
 export function Footer() {
   return (
@@ -10,11 +12,11 @@ export function Footer() {
           © {new Date().getFullYear()} AI CoFoundry. All rights reserved.
         </p>
         <div className="flex items-center gap-4">
-          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank">
-            <Button variant="ghost" size="icon">
+          <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" legacyBehavior passHref>
+            <a target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
-            </Button>
+            </a>
           </Link>
         </div>
       </div>
