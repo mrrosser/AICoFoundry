@@ -16,7 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { submitHackathonSignup } from "@/app/actions";
-import { Loader2, Mail } from "lucide-react";
+import { Loader2, Mail, Calendar, MapPin, Coffee } from "lucide-react";
 import Link from "next/link";
 
 const formSchema = z.object({
@@ -40,7 +40,7 @@ export function HackathonBanner() {
       if (result.success) {
         toast({
           title: "You're on the list!",
-          description: "We'll notify you as soon as registration opens.",
+          description: "We'll send you a reminder closer to the date.",
         });
         form.reset();
       } else {
@@ -58,11 +58,30 @@ export function HackathonBanner() {
   }
 
   return (
-    <div className="sticky top-14 z-40 bg-primary text-primary-foreground shadow-md">
-      <div className="container flex flex-col sm:flex-row items-center justify-center gap-4 py-3 text-center sm:text-left">
-        <p className="font-semibold">
-          <span className="font-bold">Coming Soon:</span> First AI Hackathon in New Orleans!
-        </p>
+    <div className="sticky top-14 z-40 bg-primary text-primary-foreground shadow-md w-full">
+      <div className="container flex flex-col items-center justify-center gap-6 py-6 text-center">
+        <div className="max-w-3xl">
+          <h2 className="text-2xl font-bold font-headline">Join us for Coffee & AI Morning</h2>
+          <p className="mt-2 text-primary-foreground/90">
+            An open, friendly session to demystify AI, share real-world examples, and explore how technology can build smarter, more inclusive communities in New Orleans.
+          </p>
+        </div>
+        
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+          <div className="flex items-center gap-2">
+            <Calendar className="h-4 w-4" />
+            <span>Thurs, 6th Nov, 2025</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="h-4 w-4" />
+            <span>Nieux Society, 2040 St Charles Ave</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Coffee className="h-4 w-4" />
+            <span>Coffee & doughnuts provided</span>
+          </div>
+        </div>
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex gap-2 w-full max-w-sm">
             <FormField
