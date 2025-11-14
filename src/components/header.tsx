@@ -28,7 +28,7 @@ export function Header() {
         
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-2">
-          <Link href="/blog" className={cn(buttonVariants({ variant: "ghost" }))}>Blog</Link>
+          <Link href="https://substack.com/@aicof" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost" }))}>Blog</Link>
           <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
@@ -56,7 +56,7 @@ export function Header() {
                     </Link>
                 </div>
                 <nav className="flex flex-col gap-4 mt-6">
-                  <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>Blog</Link>
+                  <Link href="https://substack.com/@aicof" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>Blog</Link>
                   <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank" rel="noopener noreferrer" onClick={() => setIsMobileMenuOpen(false)} className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}>
                       <Linkedin className="h-5 w-5 mr-2" />
                       LinkedIn
