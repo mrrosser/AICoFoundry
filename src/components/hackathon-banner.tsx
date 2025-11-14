@@ -61,27 +61,12 @@ export function HackathonBanner() {
     <div className="sticky top-14 z-40 bg-primary text-primary-foreground shadow-md w-full">
       <div className="container flex flex-col items-center justify-center gap-6 py-6 text-center">
         <div className="max-w-3xl">
-          <h2 className="text-2xl font-bold font-headline">Join us for Coffee & AI Morning</h2>
+          <h2 className="text-2xl font-bold font-headline">Join our upcoming Hackathon!</h2>
           <p className="mt-2 text-primary-foreground/90">
-            An open, friendly session to demystify AI, share real-world examples, and explore how technology can build smarter, more inclusive communities in New Orleans.
+            Be the first to know when registrations open for the first-ever AI Hackathon in New Orleans.
           </p>
         </div>
         
-        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-          <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4" />
-            <span>Thurs, 6th Nov, 2025</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4" />
-            <span>Nieux Society, 2040 St Charles Ave</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Coffee className="h-4 w-4" />
-            <span>Coffee & doughnuts provided</span>
-          </div>
-        </div>
-
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="flex gap-2 w-full max-w-sm">
             <FormField
