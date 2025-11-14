@@ -16,7 +16,7 @@ export function Footer() {
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
           </Link>
-          <Link href="#" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
+          <Link href="https://www.instagram.com/ai_cofoundry" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
               <Instagram className="h-5 w-5" />
               <span className="sr-only">Instagram</span>
           </Link>
