@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -21,8 +20,8 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
         <Link href="/" className="flex items-center space-x-2">
-          <Logo />
-          <span className="font-bold font-headline text-lg tracking-wider text-primary">
+          <Logo className="h-8 w-8 text-[#D4AF37]" />
+          <span className="font-bold font-headline text-lg tracking-wider text-[#D4AF37]">
             AI COFOUNDRY
           </span>
         </Link>
@@ -50,8 +49,8 @@ export function Header() {
               <div className="flex flex-col h-full">
                 <div className="flex items-center justify-between pb-4 border-b">
                    <Link href="/" className="flex items-center space-x-2" onClick={() => setIsMobileMenuOpen(false)}>
-                      <Logo className="h-6 w-6" />
-                      <span className="font-bold font-headline text-md tracking-wider text-primary">
+                      <Logo className="h-6 w-6 text-[#D4AF37]" />
+                      <span className="font-bold font-headline text-md tracking-wider text-[#D4AF37]">
                         AI COFOUNDRY
                       </span>
                     </Link>

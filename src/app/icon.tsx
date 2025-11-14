@@ -50,16 +50,16 @@ export default function Icon() {
                     in2="warp"
                 />
                 </filter>
-                <linearGradient id="primary-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="white" />
-                <stop offset="100%" stopColor="white" />
+                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stopColor="#D4AF37" />
+                    <stop offset="100%" stopColor="#D4AF37" />
                 </linearGradient>
             </defs>
             <circle
                 cx="50"
                 cy="50"
                 r="45"
-                stroke="url(#primary-gradient)"
+                stroke="url(#gold-gradient)"
                 strokeWidth="6"
                 fill="none"
                 filter="url(#brush-stroke)"
@@ -69,7 +69,7 @@ export default function Icon() {
                 y="40"
                 fontFamily="serif"
                 fontSize="20"
-                fill="white"
+                fill="#D4AF37"
                 textAnchor="middle"
             >
                 A
@@ -79,7 +79,7 @@ export default function Icon() {
                 y="40"
                 fontFamily="serif"
                 fontSize="20"
-                fill="white"
+                fill="#D4AF37"
                 textAnchor="middle"
             >
                 I
@@ -89,7 +89,7 @@ export default function Icon() {
                 y="75"
                 fontFamily="serif"
                 fontSize="20"
-                fill="white"
+                fill="#D4AF37"
                 textAnchor="middle"
             >
                 C
@@ -99,7 +99,7 @@ export default function Icon() {
                 y="75"
                 fontFamily="serif"
                 fontSize="20"
-                fill="white"
+                fill="#D4AF37"
                 textAnchor="middle"
             >
                 F
