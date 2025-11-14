@@ -1,11 +1,16 @@
 
 "use client";
 
+import { useState } from "react";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { HackathonBanner } from "@/components/hackathon-banner";
+import { Chatbot } from "@/components/chatbot";
+import Script from "next/script";
 
 export default function Home() {
+  const [showChatbot, setShowChatbot] = useState(false);
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -18,7 +23,14 @@ export default function Home() {
             Have questions about AI CoFoundry? Our AI can help.
           </p>
           <div className="mt-8">
-            <elevenlabs-convai agent-id="agent_3701k5f4rp0wf9jbze3pwte684pj"></elevenlabs-convai>
+            {!showChatbot ? (
+              <Chatbot onShowChatbot={() => setShowChatbot(true)} />
+            ) : (
+              <>
+                <elevenlabs-convai agent-id="agent_1601k5cqxf90ee3av4tnpejx3kn9"></elevenlabs-convai>
+                <Script src="https://unpkg.com/@elevenlabs/convai-widget-embed" strategy="lazyOnload" />
+              </>
+            )}
           </div>
           <div className="mt-8">
             <HackathonBanner />

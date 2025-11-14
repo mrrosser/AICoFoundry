@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { InteractiveBackground } from '@/components/interactive-background';
 import { Montserrat, Literata, Orbitron } from 'next/font/google';
-import Script from 'next/script';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -104,18 +103,6 @@ export default function RootLayout({
           </div>
           <Toaster />
         </ThemeProvider>
-        <Script src="https://cmdxledfxpyadrwjpvw1xl0df.agent.pa.smyth.ai/static/embodiment/chatBot/chatbot-v2.js"></Script>
-    <Script id="smyth-agent-init">
-        {`
-        ChatBot.init({
-            domain: 'cmdxledfxpyadrwjpvw1xl0df.agent.pa.smyth.ai',
-            isChatOnly: false,
-            
-            allowAttachments: false,
-            introMessage: 'Hello, how can I assist you today?',
-        });
-        `}
-    </Script>
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 
-import { Linkedin } from "lucide-react";
+import { Linkedin, Instagram } from "lucide-react";
 import Link from "next/link";
 import { Button, buttonVariants } from "./ui/button";
 import { cn } from "@/lib/utils";
@@ -15,6 +15,10 @@ export function Footer() {
           <Link href="https://www.linkedin.com/company/ai-cofoundry/posts/?feedView=all" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
               <Linkedin className="h-5 w-5" />
               <span className="sr-only">LinkedIn</span>
+          </Link>
+          <Link href="#" target="_blank" rel="noopener noreferrer" className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}>
+              <Instagram className="h-5 w-5" />
+              <span className="sr-only">Instagram</span>
           </Link>
         </div>
       </div>
