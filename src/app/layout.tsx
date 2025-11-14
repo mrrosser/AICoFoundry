@@ -81,7 +81,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head />
+      <head>
+        <link rel="icon" href="/images/centered-logo.png" sizes="any" />
+      </head>
       <body className={cn(
           'font-body antialiased min-h-screen',
           montserrat.variable,
@@ -102,7 +104,18 @@ export default function RootLayout({
           </div>
           <Toaster />
         </ThemeProvider>
-        <Script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></Script>
+        <Script src="https://cmdxledfxpyadrwjpvw1xl0df.agent.pa.smyth.ai/static/embodiment/chatBot/chatbot-v2.js"></Script>
+    <Script id="smyth-agent-init">
+        {`
+        ChatBot.init({
+            domain: 'cmdxledfxpyadrwjpvw1xl0df.agent.pa.smyth.ai',
+            isChatOnly: false,
+            
+            allowAttachments: false,
+            introMessage: 'Hello, how can I assist you today?',
+        });
+        `}
+    </Script>
       </body>
     </html>
   );
