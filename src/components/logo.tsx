@@ -24,8 +24,8 @@ export function Logo(props: React.SVGProps<SVGSVGElement>) {
           />
         </filter>
         <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#D4AF37" />
-          <stop offset="100%" stopColor="#D4AF37" />
+            <stop offset="0%" stopColor="#D4AF37" />
+            <stop offset="100%" stopColor="#D4AF37" />
         </linearGradient>
       </defs>
       <circle
