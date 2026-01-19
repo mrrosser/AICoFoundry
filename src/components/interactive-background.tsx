@@ -163,11 +163,11 @@ const useParticleAnimation = () => {
 export const InteractiveBackground: React.FC = () => {
   const canvasRef = useParticleAnimation();
 
-  // Using AI CoFoundry Navy (#1A1A2E) as the base
+  // Using black as the base
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10 h-full w-full bg-[#1A1A2E]"
+      className="fixed inset-0 -z-10 h-full w-full bg-black"
     />
   );
 };

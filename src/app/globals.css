@@ -50,10 +50,10 @@
   .dark {
     /* 
       AI CoFoundry Dark Mode (Primary Brand Identity)
-      Navy: #1A1A2E -> 240 28% 14%
+      Black: #000000 -> 0 0% 0%
       Gold: #D4AF37 -> 46 62% 52%
     */
-    --background: 240 28% 14%;
+    --background: 0 0% 0%;
     --foreground: 0 0% 98%; /* White text */
 
     --card: 240 28% 18%; /* Slightly lighter navy card */
