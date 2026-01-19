@@ -4,55 +4,85 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 224 71.4% 4.1%;
+    /* 
+      AI CoFoundry Light Mode 
+      Ideally, dark mode is preferred, but defining reasonable light defaults.
+    */
+    --background: 240 28% 96%; /* Very light blue-grey */
+    --foreground: 240 28% 14%; /* Deep Navy */
+    
     --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4.1%;
+    --card-foreground: 240 28% 14%;
+    
     --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4.1%;
-    --primary: 224 71.4% 4.1%;
-    --primary-foreground: 210 20% 98%;
-    --secondary: 220 13% 91%;
-    --secondary-foreground: 220 14% 10%;
-    --muted: 220 13% 91%;
-    --muted-foreground: 220 10% 40%;
-    --accent: 220 13% 85%;
-    --accent-foreground: 220 14% 10%;
+    --popover-foreground: 240 28% 14%;
+    
+    /* Primary is Gold #D4AF37 -> 46 62% 52% */
+    --primary: 46 62% 52%; 
+    --primary-foreground: 240 28% 14%; /* Navy text on Gold */
+
+    --secondary: 240 28% 20%; /* Lighter Navy */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 10% 90%;
+    --muted-foreground: 240 10% 40%;
+
+    --accent: 46 62% 52%;
+    --accent-foreground: 240 28% 14%;
+
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 91%;
-    --input: 220 13% 88%;
-    --ring: 224 71.4% 4.1%;
+
+    --border: 240 10% 85%;
+    --input: 240 10% 85%;
+    --ring: 46 62% 52%; /* Gold Ring */
+    
     --radius: 0.5rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
+    
+    /* Charts can stay default or align with brand */
+    --chart-1: 46 62% 52%; /* Gold */
+    --chart-2: 240 28% 25%; /* Navy */
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
   }
  
   .dark {
-    --background: 224 71.4% 4.1%;
-    --foreground: 210 20% 98%;
-    --card: 224 71.4% 4.1%;
-    --card-foreground: 210 20% 98%;
-    --popover: 224 71.4% 4.1%;
-    --popover-foreground: 210 20% 98%;
-    --primary: 210 20% 98%;
-    --primary-foreground: 224 71.4% 4.1%;
-    --secondary: 220 13% 18%;
-    --secondary-foreground: 210 20% 98%;
-    --muted: 220 13% 18%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 220 13% 28%;
-    --accent-foreground: 210 20% 98%;
+    /* 
+      AI CoFoundry Dark Mode (Primary Brand Identity)
+      Navy: #1A1A2E -> 240 28% 14%
+      Gold: #D4AF37 -> 46 62% 52%
+    */
+    --background: 240 28% 14%;
+    --foreground: 0 0% 98%; /* White text */
+
+    --card: 240 28% 18%; /* Slightly lighter navy card */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 28% 18%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 46 62% 52%; /* Gold */
+    --primary-foreground: 240 28% 14%; /* Navy text on Gold button */
+
+    --secondary: 240 20% 25%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 20% 25%;
+    --muted-foreground: 240 10% 65%;
+
+    --accent: 240 20% 25%;
+    --accent-foreground: 0 0% 98%;
+
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 20% 98%;
-    --border: 220 13% 28%;
-    --input: 220 13% 24%;
-    --ring: 210 20% 98%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 20% 25%;
+    --input: 240 20% 25%;
+    --ring: 46 62% 52%; /* Gold Ring */
+    
+    --chart-1: 46 62% 52%; /* Gold */
+    --chart-2: 210 20% 98%; /* White/Grey */
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;

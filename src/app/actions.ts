@@ -3,6 +3,7 @@
 import * as z from "zod";
 import { appendToStore } from "@/lib/local-store";
 import { appendToGoogleSheet } from "@/lib/google-sheets";
+import { runWorkflow } from "@/ai/social-ops-agent";
 
 // Contact Form Action
 const contactFormSchema = z.object({
@@ -64,5 +65,26 @@ export async function submitHackathonSignup(values: z.infer<typeof hackathonSign
   } catch (error) {
     console.error("Error submitting hackathon signup:", error);
     return { success: false, error: "An error occurred while signing up." };
+  }
+}
+
+// SocialOps Agent Action
+export async function runSocialOpsAction(input: string) {
+  // Debug: Check if API key is loaded (without revealing it)
+  if (!process.env.OPENAI_API_KEY) {
+    console.error("OPENAI_API_KEY is missing in server environment variables.");
+    return { success: false, error: "Server Configuration Error: API Key missing." };
+  }
+
+  try {
+    const result = await runWorkflow({ input_as_text: input });
+    return { success: true, output: result.output_text };
+  } catch (error: any) {
+    console.error("Error running SocialOps agent:", error);
+    // Return the actual error message to the frontend for debugging
+    return { 
+      success: false, 
+      error: error.message || "Failed to run agent workflow due to an unexpected error." 
+    };
   }
 }

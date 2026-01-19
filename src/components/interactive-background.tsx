@@ -90,9 +90,11 @@ const useParticleAnimation = () => {
     const animate = () => {
       ctx.clearRect(0, 0, width, height);
 
-      const isDark = theme === 'dark';
-      const particleColor = isDark ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)';
-      const lineColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+      // AI CoFoundry Gold particles (matches #D4AF37)
+      const particleColor = 'rgba(212, 175, 55, 0.6)'; 
+      // Fainter gold lines
+      const lineColor = 'rgba(212, 175, 55, 0.15)'; 
+      
       ctx.fillStyle = particleColor;
 
       particles.forEach(p => {
@@ -119,12 +121,13 @@ const useParticleAnimation = () => {
 
         // Draw particle
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 1, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
         ctx.fill();
       });
 
       // Draw lines
       ctx.strokeStyle = lineColor;
+      ctx.lineWidth = 0.5;
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const p1 = particles[i];
@@ -160,10 +163,11 @@ const useParticleAnimation = () => {
 export const InteractiveBackground: React.FC = () => {
   const canvasRef = useParticleAnimation();
 
+  // Using AI CoFoundry Navy (#1A1A2E) as the base
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 -z-10 h-full w-full bg-background"
+      className="fixed inset-0 -z-10 h-full w-full bg-[#1A1A2E]"
     />
   );
 };
