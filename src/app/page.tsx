@@ -15,10 +15,6 @@ export default function Home() {
       <Header />
       <main className="flex-grow flex flex-col items-center justify-center">
         <div className="container text-center py-12">
-           <h1 className="font-body text-3xl md:text-4xl font-normal tracking-tight max-w-4xl mx-auto leading-snug">
-            At AI CoFoundry, we empower people, organizations, and neighborhoods to use artificial intelligence for inclusive, real-world solutions.
-          </h1>
-          
           <div className="mt-12 flex flex-col items-center gap-6">
             {!showChatbot ? (
               <Chatbot onShowChatbot={() => setShowChatbot(true)} />
