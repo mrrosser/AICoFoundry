@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -16,7 +15,7 @@ export default function Home() {
       <Header />
       <main className="flex-grow flex flex-col items-center justify-center">
         <div className="container text-center py-12">
-           <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight max-w-4xl mx-auto leading-tight">
+           <h1 className="font-body text-3xl md:text-4xl font-normal tracking-tight max-w-4xl mx-auto leading-snug">
             At AI CoFoundry, we empower people, organizations, and neighborhoods to use artificial intelligence for inclusive, real-world solutions.
           </h1>
           

@@ -3,9 +3,9 @@
 import React, { useRef, useEffect } from 'react';
 import { useTheme } from 'next-themes';
 
-const PARTICLE_DENSITY = 4000;
+const PARTICLE_DENSITY = 3000;
 const INTERACTION_RADIUS = 120;
-const LINK_RADIUS = 100;
+const LINK_RADIUS = 120;
 const PARTICLE_SPEED = 0.5;
 
 type Particle = {
@@ -91,9 +91,9 @@ const useParticleAnimation = () => {
       ctx.clearRect(0, 0, width, height);
 
       // AI CoFoundry Gold particles (matches #D4AF37)
-      const particleColor = 'rgba(212, 175, 55, 0.6)'; 
+      const particleColor = 'rgba(212, 175, 55, 0.8)'; 
       // Fainter gold lines
-      const lineColor = 'rgba(212, 175, 55, 0.15)'; 
+      const lineColor = 'rgba(212, 175, 55, 0.25)'; 
       
       ctx.fillStyle = particleColor;
 
